@@ -19,12 +19,13 @@ npm install
 npm run dev
 ```
 
-## Render Deployment (Frontend + Backend)
+## Render Deployment (Single Full-Stack Service)
 
-This repository now includes `render.yaml` to deploy both services from one repo:
+This repository includes `render.yaml` to deploy one Node web service that:
 
-- `connector-catalog-api` (Node web service in `backend/`)
-- `connector-catalog-web` (Vite static site from root)
+- Builds the Vite frontend (`dist/`)
+- Runs the Express API
+- Serves the frontend from the same backend service
 
 ### 1. Push to GitHub
 
@@ -34,28 +35,23 @@ Push this project (including `render.yaml`) to GitHub.
 
 1. In Render, select **New** → **Blueprint**.
 2. Connect your GitHub repo.
-3. Render will detect `render.yaml` and create both services.
+3. Render will detect `render.yaml` and create one web service (`connector-catalog`).
 
 ### 3. Add Environment Variables
 
-Set these on `connector-catalog-api`:
+Set these on `connector-catalog`:
 
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 - `ADMIN_USERNAME`
 - `ADMIN_PASSWORD`
-- `CLIENT_ORIGIN` = your Render frontend URL (for example `https://connector-catalog-web.onrender.com`)
 
-Set this on `connector-catalog-web`:
-
-- `VITE_API_BASE_URL` = your API URL + `/api` (for example `https://connector-catalog-api.onrender.com/api`)
-
-After setting env vars, redeploy both services.
+After setting env vars, redeploy the service.
 
 ### 4. Verify
 
-- API health: `https://your-api-domain.onrender.com/api/health`
-- Frontend loads connectors from the API.
+- App: `https://your-service-name.onrender.com`
+- API health: `https://your-service-name.onrender.com/api/health`
 
 ## Netlify Option (Frontend only)
 
